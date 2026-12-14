@@ -1,0 +1,23 @@
+{
+  "name": "Purble Place",
+  "short_name": "Purble Place",
+  "description": "Recreación fiel del clásico Purble Place de Windows 7 — Hecho por Guillermo Reyes",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#162b9e",
+  "theme_color": "#3c1b6e",
+  "icons": [
+    {
+      "src": "./assets/pueblo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/pueblo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

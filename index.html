@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Purble Place" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#3c1b6e" />
+  <title>Purble Place</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./assets/pueblo/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/pueblo/logo_icon.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1024" height="600" aria-label="Purble Place"></canvas>
+  </div>
+
+  <!-- Portrait Orientation Overlay for iPhone / Mobile -->
+  <div id="rotate-overlay" role="alert" aria-live="polite">
+    <div class="rotate-card">
+      <img src="./assets/pueblo/logo_icon.png" alt="Purble Place" class="rotate-logo" />
+      <div class="rotate-phone" aria-hidden="true">📱 ↻</div>
+      <h2>Gira tu teléfono en horizontal para jugar</h2>
+      <p>Purble Place se disfruta mejor en pantalla horizontal.</p>
+    </div>
+  </div>
+
+  <!-- Custom Windows 7 / Purble Place Modal Dialog Container -->
+  <div id="dialog-backdrop" class="hidden" aria-modal="true" role="dialog">
+    <div id="dialog-card">
+      <div id="dialog-title">Purble Place</div>
+      <div id="dialog-body"></div>
+      <div id="dialog-actions"></div>
+    </div>
+  </div>
+
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/assets.js"></script>
+  <script defer src="./js/uiDialogs.js"></script>
+  <script defer src="./js/cakeModel.js"></script>
+  <script defer src="./js/hub.js"></script>
+  <script defer src="./js/comfyCakes.js"></script>
+  <script defer src="./js/purblePairs.js"></script>
+  <script defer src="./js/purbleShop.js"></script>
+  <script defer src="./js/engine.js"></script>
+</body>
+</html>

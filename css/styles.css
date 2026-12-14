@@ -1,0 +1,230 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #140b24;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  touch-action: none;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+}
+
+#game-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  background: radial-gradient(circle at center, #2a144a 0%, #11081f 100%);
+}
+
+#game-canvas {
+  display: block;
+  touch-action: none;
+  background: #0d228a;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Portrait rotate prompt */
+#rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: linear-gradient(180deg, #1b3fb5 0%, #3a1d78 100%);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+#rotate-overlay.visible {
+  display: flex;
+}
+
+.rotate-card {
+  max-width: 340px;
+  text-align: center;
+  background: linear-gradient(180deg, #fffaf0 0%, #f0e4ff 100%);
+  border: 4px solid #a25cd4;
+  border-radius: 24px;
+  padding: 26px 22px;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+  color: #3a1c5c;
+}
+
+.rotate-logo {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 10px;
+}
+
+.rotate-phone {
+  font-size: 38px;
+  margin: 6px 0 10px;
+}
+
+.rotate-card h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #4b1d7d;
+}
+
+.rotate-card p {
+  font-size: 14px;
+  color: #5e3c82;
+}
+
+/* Custom Windows 7 / Purble Place Modal Dialogs */
+#dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(16, 8, 30, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+  padding-right: max(14px, env(safe-area-inset-right, 0px));
+}
+
+#dialog-backdrop.hidden {
+  display: none;
+}
+
+#dialog-card {
+  width: min(520px, 92vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fffaf0 0%, #f1e5ff 100%);
+  border: 4px solid #a25cd4;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+}
+
+#dialog-title {
+  background: linear-gradient(180deg, #8e48cd 0%, #682ea2 100%);
+  color: #fff5af;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  padding: 13px 20px;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+#dialog-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  color: #341c52;
+  font-size: 15px;
+  line-height: 1.45;
+  touch-action: pan-y;
+}
+
+#dialog-actions {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 16px;
+  justify-content: center;
+}
+
+.pp-btn {
+  display: block;
+  width: 100%;
+  border: 2.5px solid #421e7a;
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: center;
+  background: linear-gradient(180deg, #8a56d4 0%, #5c30a5 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 6px rgba(0, 0, 0, 0.2);
+  margin: 5px 0;
+}
+
+.pp-btn:active {
+  transform: scale(0.98);
+}
+
+.pp-btn.green {
+  border-color: #1a6e26;
+  background: linear-gradient(180deg, #58d262 0%, #269438 100%);
+}
+
+.pp-btn.red {
+  border-color: #821a24;
+  background: linear-gradient(180deg, #eb5c62 0%, #b22a34 100%);
+}
+
+.pp-input-label {
+  display: block;
+  font-weight: 700;
+  margin: 8px 0 4px;
+  color: #44226d;
+}
+
+.pp-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #9d68cc;
+  font-size: 16px;
+  color: #24103a;
+  background: #ffffff;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.pp-records-pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 14px;
+  color: #341c52;
+}
+
+.pp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+}
+
+.pp-gallery-item {
+  background: #ffffff;
+  border: 2px solid #b88be0;
+  border-radius: 12px;
+  padding: 6px;
+  text-align: center;
+}
+
+.pp-gallery-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.pp-gallery-date {
+  font-size: 11px;
+  color: #5e3c82;
+  margin: 4px 0;
+}
